@@ -2,7 +2,7 @@
 
 > 课程作业 · 复现安徽农业大学 2026 届本科毕业论文《腐殖酸对磷肥肥际中心/边缘磷素有效性的影响》（作者：牛韵博；指导教师：景建元）的核心图表与统计结论，并沉淀为一套可复用的自建 SKILL 工作流。
 
-- **公开网页（GitHub Pages）**：`https://__GH_USER__.github.io/ha-fertosphere-p-repro/`
+- **公开网页（GitHub Pages）**：`https://niuyunbo.github.io/ha-fertosphere-p-repro/`
 - **SKILL 定义**：`skills/ha-fertosphere-repro/SKILL.md`（镜像：`.claude/skills/ha-fertosphere-repro/SKILL.md`、`.agent/skills/ha-fertosphere-repro/SKILL.md`）
 - **工作流调用记录**：`outputs/workflow_log.md`、`outputs/skill_invocation.json`
 - **交互式分析报告**：`docs/index.html`（纯静态、无外部 CDN，ECharts 已本地化）
@@ -105,7 +105,7 @@ gh repo create ha-fertosphere-p-repro --public --source=. --remote=origin --push
 gh api -X POST repos/<user>/ha-fertosphere-p-repro/pages -f 'source[branch]=main' -f 'source[path]=/docs'
 ```
 
-部署后把 `docs/assets/js/app.js` 顶部的 `GH_USER = "__GH_USER__"` 替换为真实用户名（然后 `git commit && git push`），网页里的 GitHub 仓库 / SKILL / 日志链接才会生效。
+本仓库已部署至 GitHub Pages（账号 `niuyunbo`，仓库 `ha-fertosphere-p-repro`，发布目录 `main` 分支 `/docs`）；`docs/assets/js/app.js` 顶部的 `GH_USER` 已设置为真实用户名，网页内 GitHub 仓库 / SKILL / 日志链接均可直接跳转。
 
 ## 8. 引用与致谢
 

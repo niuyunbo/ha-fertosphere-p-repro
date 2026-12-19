@@ -2,7 +2,7 @@
 (function () {
   "use strict";
   // ==== 部署后由构建脚本替换为真实 GitHub 用户名 ====
-  var GH_USER = "__GH_USER__";
+  var GH_USER = "niuyunbo";
   var REPO_NAME = "ha-fertosphere-p-repro";
   var REPO_URL = "https://github.com/" + GH_USER + "/" + REPO_NAME;
 
