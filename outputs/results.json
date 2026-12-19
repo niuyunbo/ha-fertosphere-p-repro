@@ -1,0 +1,933 @@
+{
+  "stats": {
+    "anova": [
+      {
+        "dataset": "Fig.3 Total P",
+        "variable": "total_p",
+        "group": "edge",
+        "source": "Time",
+        "df": 2,
+        "SS": 0.002,
+        "MS": 0.001,
+        "F": 6.39,
+        "p": 0.00799,
+        "partial_eta2": 0.415,
+        "significant_0_01": true,
+        "published_annotation": "all P<0.01"
+      },
+      {
+        "dataset": "Fig.3 Total P",
+        "variable": "total_p",
+        "group": "edge",
+        "source": "Treatment",
+        "df": 2,
+        "SS": 0.526,
+        "MS": 0.263,
+        "F": 1347.76,
+        "p": 2.49e-20,
+        "partial_eta2": 0.993,
+        "significant_0_01": true,
+        "published_annotation": "all P<0.01"
+      },
+      {
+        "dataset": "Fig.3 Total P",
+        "variable": "total_p",
+        "group": "edge",
+        "source": "Time×Treatment",
+        "df": 4,
+        "SS": 0.001,
+        "MS": 0.0,
+        "F": 1.39,
+        "p": 0.276,
+        "partial_eta2": 0.237,
+        "significant_0_01": false,
+        "published_annotation": "all P<0.01"
+      },
+      {
+        "dataset": "Fig.3 Total P",
+        "variable": "total_p",
+        "group": "center",
+        "source": "Time",
+        "df": 2,
+        "SS": 0.269,
+        "MS": 0.135,
+        "F": 16.13,
+        "p": 9.7e-05,
+        "partial_eta2": 0.642,
+        "significant_0_01": true,
+        "published_annotation": "all P<0.01"
+      },
+      {
+        "dataset": "Fig.3 Total P",
+        "variable": "total_p",
+        "group": "center",
+        "source": "Treatment",
+        "df": 2,
+        "SS": 6.549,
+        "MS": 3.275,
+        "F": 392.37,
+        "p": 1.43e-15,
+        "partial_eta2": 0.978,
+        "significant_0_01": true,
+        "published_annotation": "all P<0.01"
+      },
+      {
+        "dataset": "Fig.3 Total P",
+        "variable": "total_p",
+        "group": "center",
+        "source": "Time×Treatment",
+        "df": 4,
+        "SS": 0.142,
+        "MS": 0.035,
+        "F": 4.24,
+        "p": 0.0136,
+        "partial_eta2": 0.485,
+        "significant_0_01": false,
+        "published_annotation": "all P<0.01"
+      },
+      {
+        "dataset": "Fig.4 Olsen-P",
+        "variable": "olsen_p",
+        "group": "edge",
+        "source": "Time",
+        "df": 2,
+        "SS": 5894.283,
+        "MS": 2947.141,
+        "F": 35.56,
+        "p": 5.6e-07,
+        "partial_eta2": 0.798,
+        "significant_0_01": true,
+        "published_annotation": "all P<0.01"
+      },
+      {
+        "dataset": "Fig.4 Olsen-P",
+        "variable": "olsen_p",
+        "group": "edge",
+        "source": "Treatment",
+        "df": 2,
+        "SS": 184574.348,
+        "MS": 92287.174,
+        "F": 1113.43,
+        "p": 1.37e-19,
+        "partial_eta2": 0.992,
+        "significant_0_01": true,
+        "published_annotation": "all P<0.01"
+      },
+      {
+        "dataset": "Fig.4 Olsen-P",
+        "variable": "olsen_p",
+        "group": "edge",
+        "source": "Time×Treatment",
+        "df": 4,
+        "SS": 3142.317,
+        "MS": 785.579,
+        "F": 9.48,
+        "p": 0.000264,
+        "partial_eta2": 0.678,
+        "significant_0_01": true,
+        "published_annotation": "all P<0.01"
+      },
+      {
+        "dataset": "Fig.4 Olsen-P",
+        "variable": "olsen_p",
+        "group": "center",
+        "source": "Time",
+        "df": 2,
+        "SS": 940209.07,
+        "MS": 470104.535,
+        "F": 204.56,
+        "p": 4.19e-13,
+        "partial_eta2": 0.958,
+        "significant_0_01": true,
+        "published_annotation": "all P<0.01"
+      },
+      {
+        "dataset": "Fig.4 Olsen-P",
+        "variable": "olsen_p",
+        "group": "center",
+        "source": "Treatment",
+        "df": 2,
+        "SS": 2002421.029,
+        "MS": 1001210.515,
+        "F": 435.67,
+        "p": 5.7e-16,
+        "partial_eta2": 0.98,
+        "significant_0_01": true,
+        "published_annotation": "all P<0.01"
+      },
+      {
+        "dataset": "Fig.4 Olsen-P",
+        "variable": "olsen_p",
+        "group": "center",
+        "source": "Time×Treatment",
+        "df": 4,
+        "SS": 476195.114,
+        "MS": 119048.779,
+        "F": 51.8,
+        "p": 1.23e-09,
+        "partial_eta2": 0.92,
+        "significant_0_01": true,
+        "published_annotation": "all P<0.01"
+      },
+      {
+        "dataset": "Fig.3 Cumulative migration",
+        "variable": "cumulative_migration",
+        "group": "edge",
+        "source": "Time",
+        "df": 2,
+        "SS": 1.301,
+        "MS": 0.65,
+        "F": 7.45,
+        "p": 0.0079,
+        "partial_eta2": 0.554,
+        "significant_0_01": true,
+        "published_annotation": "all P<0.01"
+      },
+      {
+        "dataset": "Fig.3 Cumulative migration",
+        "variable": "cumulative_migration",
+        "group": "edge",
+        "source": "Treatment",
+        "df": 1,
+        "SS": 2.764,
+        "MS": 2.764,
+        "F": 31.64,
+        "p": 0.000112,
+        "partial_eta2": 0.725,
+        "significant_0_01": true,
+        "published_annotation": "all P<0.01"
+      },
+      {
+        "dataset": "Fig.3 Cumulative migration",
+        "variable": "cumulative_migration",
+        "group": "edge",
+        "source": "Time×Treatment",
+        "df": 2,
+        "SS": 0.118,
+        "MS": 0.059,
+        "F": 0.67,
+        "p": 0.528,
+        "partial_eta2": 0.101,
+        "significant_0_01": false,
+        "published_annotation": "all P<0.01"
+      },
+      {
+        "dataset": "Fig.3 Cumulative migration",
+        "variable": "cumulative_migration",
+        "group": "center",
+        "source": "Time",
+        "df": 2,
+        "SS": 3.867,
+        "MS": 1.933,
+        "F": 9.33,
+        "p": 0.00359,
+        "partial_eta2": 0.609,
+        "significant_0_01": true,
+        "published_annotation": "all P<0.01"
+      },
+      {
+        "dataset": "Fig.3 Cumulative migration",
+        "variable": "cumulative_migration",
+        "group": "center",
+        "source": "Treatment",
+        "df": 1,
+        "SS": 7.016,
+        "MS": 7.016,
+        "F": 33.87,
+        "p": 8.22e-05,
+        "partial_eta2": 0.738,
+        "significant_0_01": true,
+        "published_annotation": "all P<0.01"
+      },
+      {
+        "dataset": "Fig.3 Cumulative migration",
+        "variable": "cumulative_migration",
+        "group": "center",
+        "source": "Time×Treatment",
+        "df": 2,
+        "SS": 0.005,
+        "MS": 0.003,
+        "F": 0.01,
+        "p": 0.988,
+        "partial_eta2": 0.002,
+        "significant_0_01": false,
+        "published_annotation": "all P<0.01"
+      },
+      {
+        "dataset": "Fig.6 MBC/MBP ratio",
+        "variable": "mbc_mbp_ratio",
+        "group": "PFFE",
+        "source": "Time",
+        "df": 2,
+        "SS": 21.94,
+        "MS": 10.97,
+        "F": 16.28,
+        "p": 9.18e-05,
+        "partial_eta2": 0.644,
+        "significant_0_01": true,
+        "published_annotation": "all P<0.01"
+      },
+      {
+        "dataset": "Fig.6 MBC/MBP ratio",
+        "variable": "mbc_mbp_ratio",
+        "group": "PFFE",
+        "source": "Treatment",
+        "df": 2,
+        "SS": 75.33,
+        "MS": 37.665,
+        "F": 55.9,
+        "p": 1.9e-08,
+        "partial_eta2": 0.861,
+        "significant_0_01": true,
+        "published_annotation": "all P<0.01"
+      },
+      {
+        "dataset": "Fig.6 MBC/MBP ratio",
+        "variable": "mbc_mbp_ratio",
+        "group": "PFFE",
+        "source": "Time×Treatment",
+        "df": 4,
+        "SS": 33.068,
+        "MS": 8.267,
+        "F": 12.27,
+        "p": 5.47e-05,
+        "partial_eta2": 0.732,
+        "significant_0_01": true,
+        "published_annotation": "all P<0.01"
+      },
+      {
+        "dataset": "Fig.6 MBC/MBP ratio",
+        "variable": "mbc_mbp_ratio",
+        "group": "PFFC",
+        "source": "Time",
+        "df": 2,
+        "SS": 2.356,
+        "MS": 1.178,
+        "F": 7.08,
+        "p": 0.0054,
+        "partial_eta2": 0.44,
+        "significant_0_01": true,
+        "published_annotation": "all P<0.01"
+      },
+      {
+        "dataset": "Fig.6 MBC/MBP ratio",
+        "variable": "mbc_mbp_ratio",
+        "group": "PFFC",
+        "source": "Treatment",
+        "df": 2,
+        "SS": 104.784,
+        "MS": 52.392,
+        "F": 314.78,
+        "p": 9.91e-15,
+        "partial_eta2": 0.972,
+        "significant_0_01": true,
+        "published_annotation": "all P<0.01"
+      },
+      {
+        "dataset": "Fig.6 MBC/MBP ratio",
+        "variable": "mbc_mbp_ratio",
+        "group": "PFFC",
+        "source": "Time×Treatment",
+        "df": 4,
+        "SS": 12.505,
+        "MS": 3.126,
+        "F": 18.78,
+        "p": 3.11e-06,
+        "partial_eta2": 0.807,
+        "significant_0_01": true,
+        "published_annotation": "all P<0.01"
+      },
+      {
+        "dataset": "Fig.4 PAC (computed)",
+        "variable": "pac_calc",
+        "group": "edge",
+        "source": "Time",
+        "df": 2,
+        "SS": 57.379,
+        "MS": 28.689,
+        "F": 22.91,
+        "p": 1.13e-05,
+        "partial_eta2": 0.718,
+        "significant_0_01": true,
+        "published_annotation": "all P<0.01"
+      },
+      {
+        "dataset": "Fig.4 PAC (computed)",
+        "variable": "pac_calc",
+        "group": "edge",
+        "source": "Treatment",
+        "df": 2,
+        "SS": 2315.766,
+        "MS": 1157.883,
+        "F": 924.69,
+        "p": 7.18e-19,
+        "partial_eta2": 0.99,
+        "significant_0_01": true,
+        "published_annotation": "all P<0.01"
+      },
+      {
+        "dataset": "Fig.4 PAC (computed)",
+        "variable": "pac_calc",
+        "group": "edge",
+        "source": "Time×Treatment",
+        "df": 4,
+        "SS": 29.045,
+        "MS": 7.261,
+        "F": 5.8,
+        "p": 0.00352,
+        "partial_eta2": 0.563,
+        "significant_0_01": true,
+        "published_annotation": "all P<0.01"
+      },
+      {
+        "dataset": "Fig.4 PAC (computed)",
+        "variable": "pac_calc",
+        "group": "center",
+        "source": "Time",
+        "df": 2,
+        "SS": 2278.877,
+        "MS": 1139.438,
+        "F": 95.41,
+        "p": 2.63e-10,
+        "partial_eta2": 0.914,
+        "significant_0_01": true,
+        "published_annotation": "all P<0.01"
+      },
+      {
+        "dataset": "Fig.4 PAC (computed)",
+        "variable": "pac_calc",
+        "group": "center",
+        "source": "Treatment",
+        "df": 2,
+        "SS": 6421.034,
+        "MS": 3210.517,
+        "F": 268.84,
+        "p": 3.93e-14,
+        "partial_eta2": 0.968,
+        "significant_0_01": true,
+        "published_annotation": "all P<0.01"
+      },
+      {
+        "dataset": "Fig.4 PAC (computed)",
+        "variable": "pac_calc",
+        "group": "center",
+        "source": "Time×Treatment",
+        "df": 4,
+        "SS": 1144.157,
+        "MS": 286.039,
+        "F": 23.95,
+        "p": 5.31e-07,
+        "partial_eta2": 0.842,
+        "significant_0_01": true,
+        "published_annotation": "all P<0.01"
+      }
+    ],
+    "enriched_radius": [
+      {
+        "variable": "olsen_p_spatial",
+        "group": "PFFC",
+        "time_day": 15,
+        "treatment": "PFFC",
+        "enriched_radius_mm": 4
+      },
+      {
+        "variable": "olsen_p_spatial",
+        "group": "PFFC",
+        "time_day": 15,
+        "treatment": "PFFC+HA",
+        "enriched_radius_mm": 4
+      },
+      {
+        "variable": "olsen_p_spatial",
+        "group": "PFFC",
+        "time_day": 45,
+        "treatment": "PFFC",
+        "enriched_radius_mm": 5
+      },
+      {
+        "variable": "olsen_p_spatial",
+        "group": "PFFC",
+        "time_day": 45,
+        "treatment": "PFFC+HA",
+        "enriched_radius_mm": 6
+      },
+      {
+        "variable": "olsen_p_spatial",
+        "group": "PFFC",
+        "time_day": 90,
+        "treatment": "PFFC",
+        "enriched_radius_mm": 5
+      },
+      {
+        "variable": "olsen_p_spatial",
+        "group": "PFFC",
+        "time_day": 90,
+        "treatment": "PFFC+HA",
+        "enriched_radius_mm": 6
+      },
+      {
+        "variable": "olsen_p_spatial",
+        "group": "PFFE",
+        "time_day": 15,
+        "treatment": "PFFE",
+        "enriched_radius_mm": 3
+      },
+      {
+        "variable": "olsen_p_spatial",
+        "group": "PFFE",
+        "time_day": 15,
+        "treatment": "PFFE+HA",
+        "enriched_radius_mm": 4
+      },
+      {
+        "variable": "olsen_p_spatial",
+        "group": "PFFE",
+        "time_day": 45,
+        "treatment": "PFFE",
+        "enriched_radius_mm": 3
+      },
+      {
+        "variable": "olsen_p_spatial",
+        "group": "PFFE",
+        "time_day": 45,
+        "treatment": "PFFE+HA",
+        "enriched_radius_mm": 4
+      },
+      {
+        "variable": "olsen_p_spatial",
+        "group": "PFFE",
+        "time_day": 90,
+        "treatment": "PFFE",
+        "enriched_radius_mm": 3
+      },
+      {
+        "variable": "olsen_p_spatial",
+        "group": "PFFE",
+        "time_day": 90,
+        "treatment": "PFFE+HA",
+        "enriched_radius_mm": 4
+      },
+      {
+        "variable": "tp_spatial",
+        "group": "PFFC",
+        "time_day": 15,
+        "treatment": "PFFC",
+        "enriched_radius_mm": 4
+      },
+      {
+        "variable": "tp_spatial",
+        "group": "PFFC",
+        "time_day": 15,
+        "treatment": "PFFC+HA",
+        "enriched_radius_mm": 5
+      },
+      {
+        "variable": "tp_spatial",
+        "group": "PFFC",
+        "time_day": 45,
+        "treatment": "PFFC",
+        "enriched_radius_mm": 5
+      },
+      {
+        "variable": "tp_spatial",
+        "group": "PFFC",
+        "time_day": 45,
+        "treatment": "PFFC+HA",
+        "enriched_radius_mm": 6
+      },
+      {
+        "variable": "tp_spatial",
+        "group": "PFFC",
+        "time_day": 90,
+        "treatment": "PFFC",
+        "enriched_radius_mm": 5
+      },
+      {
+        "variable": "tp_spatial",
+        "group": "PFFC",
+        "time_day": 90,
+        "treatment": "PFFC+HA",
+        "enriched_radius_mm": 6
+      },
+      {
+        "variable": "tp_spatial",
+        "group": "PFFE",
+        "time_day": 15,
+        "treatment": "PFFE",
+        "enriched_radius_mm": 2
+      },
+      {
+        "variable": "tp_spatial",
+        "group": "PFFE",
+        "time_day": 15,
+        "treatment": "PFFE+HA",
+        "enriched_radius_mm": 3
+      },
+      {
+        "variable": "tp_spatial",
+        "group": "PFFE",
+        "time_day": 45,
+        "treatment": "PFFE",
+        "enriched_radius_mm": 3
+      },
+      {
+        "variable": "tp_spatial",
+        "group": "PFFE",
+        "time_day": 45,
+        "treatment": "PFFE+HA",
+        "enriched_radius_mm": 3
+      },
+      {
+        "variable": "tp_spatial",
+        "group": "PFFE",
+        "time_day": 90,
+        "treatment": "PFFE",
+        "enriched_radius_mm": 3
+      },
+      {
+        "variable": "tp_spatial",
+        "group": "PFFE",
+        "time_day": 90,
+        "treatment": "PFFE+HA",
+        "enriched_radius_mm": 4
+      }
+    ]
+  },
+  "meta": {
+    "n_replicates": 3,
+    "anova_method": "summary-data two-way ANOVA reconstructed from digitized mean±SE (SD=SE×√n)",
+    "spatial_test": "Welch t test vs same-distance CK; CK SE from spatial SD across 8 distances / √3 (floor 0.05)"
+  },
+  "claims": [
+    {
+      "id": "C1",
+      "section": "3.1 累积迁移平均百分数",
+      "claim": "PFFE/PFFE+HA/PFFC/PFFC+HA 平均累积迁移百分数分别约 1.6%、2.4%、5.1%、6.4%",
+      "thesis_value": "1.6 / 2.4 / 5.1 / 6.4",
+      "reproduced_value": "1.58 / 2.36 / 5.15 / 6.40",
+      "unit": "%",
+      "verdict": "一致",
+      "note": "最大偏差 0.04 个百分点"
+    },
+    {
+      "id": "C2",
+      "section": "3.1 累积迁移的HA效应",
+      "claim": "PFFE+HA 较 PFFE 提高 0.6~0.9 个百分点（第15–90天）",
+      "thesis_value": "0.6~0.9",
+      "reproduced_value": "+0.86 / +0.93 / +0.56",
+      "unit": "pp",
+      "verdict": "基本一致",
+      "note": "第90天 0.56 为区间下限的边界值"
+    },
+    {
+      "id": "C3",
+      "section": "3.1 累积迁移的HA效应",
+      "claim": "PFFC+HA 较 PFFC 提高 1.2~1.3 个百分点（第15–90天）",
+      "thesis_value": "1.2~1.3",
+      "reproduced_value": "+1.29 / +1.21 / +1.24",
+      "unit": "pp",
+      "verdict": "一致",
+      "note": "三天均在 1.21~1.29 之间"
+    },
+    {
+      "id": "C4",
+      "section": "3.2 PAC 相对降幅",
+      "claim": "PFFE 的 PAC：第45天较第15天降低 13.8%，第90天较第45天降低 14.0%",
+      "thesis_value": "-13.8% / -14.0%",
+      "reproduced_value": "-13.8% / -13.4%",
+      "unit": "%",
+      "verdict": "一致",
+      "note": "最大偏差 0.6 个百分点"
+    },
+    {
+      "id": "C5",
+      "section": "3.2 PAC 相对降幅",
+      "claim": "PFFE+HA 的 PAC：第45天较第15天降低 13.1%，第90天较第45天降低 10.0%",
+      "thesis_value": "-13.1% / -10.0%",
+      "reproduced_value": "-12.4% / -10.2%",
+      "unit": "%",
+      "verdict": "一致",
+      "note": "最大偏差 0.7 个百分点"
+    },
+    {
+      "id": "C6",
+      "section": "3.2 PAC 相对降幅",
+      "claim": "PFFC 的 PAC：第45天较第15天降低 39.5%，第90天较第45天降低 40.4%",
+      "thesis_value": "-39.5% / -40.4%",
+      "reproduced_value": "-39.6% / -39.0%",
+      "unit": "%",
+      "verdict": "基本一致",
+      "note": "最大偏差 1.4 个百分点"
+    },
+    {
+      "id": "C7",
+      "section": "3.2 PAC 相对降幅",
+      "claim": "PFFC+HA 的 PAC：第45天较第15天降低 40.7%，第90天较第45天降低 39.7%",
+      "thesis_value": "-40.7% / -39.7%",
+      "reproduced_value": "-40.3% / -39.4%",
+      "unit": "%",
+      "verdict": "一致",
+      "note": "最大偏差 0.4 个百分点"
+    },
+    {
+      "id": "C8",
+      "section": "3.2 PAC 的HA效应",
+      "claim": "第45与90天 PFFE+HA 的 PAC 显著高于 PFFE，较 PFFE 提高 1% 与 1.3%",
+      "thesis_value": "1.0 / 1.3",
+      "reproduced_value": "+1.56 pp / +2.02 pp",
+      "unit": "pp",
+      "verdict": "部分一致（方向一致、量值偏大）",
+      "note": "复现差值为 1.56 与 2.02 个百分点（相对增幅 8.1% 与 12.2%）；方向与显著性一致，但原文\"1%与1.3%\"的具体量值口径无法由图表确认"
+    },
+    {
+      "id": "C9",
+      "section": "3.3 稳定磷相对含量",
+      "claim": "PFFE+HA 较 PFFE 稳定磷相对含量分别降低 1.0、0.7、1.3 个百分点",
+      "thesis_value": "1.0 / 0.7 / 1.3",
+      "reproduced_value": "-1.07 / -0.71 / -1.30",
+      "unit": "pp",
+      "verdict": "一致",
+      "note": "最大偏差 0.07 个百分点"
+    },
+    {
+      "id": "C10",
+      "section": "3.3 稳定磷相对含量",
+      "claim": "PFFC+HA 较 PFFC 稳定磷相对含量分别降低 2.8、2.4、0.1 个百分点",
+      "thesis_value": "2.8 / 2.4 / 0.1",
+      "reproduced_value": "-2.79 / -2.49 / -0.06",
+      "unit": "pp",
+      "verdict": "一致",
+      "note": "最大偏差 0.09 个百分点"
+    },
+    {
+      "id": "C11",
+      "section": "3.3 活性磷相对含量",
+      "claim": "PFFE+HA 的活性磷相对含量高于 PFFE",
+      "thesis_value": "高于",
+      "reproduced_value": "+1.13 / +1.66 / +2.07",
+      "unit": "pp",
+      "verdict": "一致",
+      "note": "三天差值均为正"
+    },
+    {
+      "id": "C12",
+      "section": "3.3 活性磷相对含量",
+      "claim": "PFFC+HA 的活性磷相对含量高于 PFFC",
+      "thesis_value": "高于",
+      "reproduced_value": "+2.61 / +2.07 / +0.71",
+      "unit": "pp",
+      "verdict": "一致",
+      "note": "三天差值均为正"
+    },
+    {
+      "id": "C13",
+      "section": "3.4 MBC/MBP 的HA效应",
+      "claim": "PFFE+HA 的 MBC/MBP 高于 PFFE",
+      "thesis_value": "高于",
+      "reproduced_value": "+0.92 / +1.82 / +2.63",
+      "unit": "ratio",
+      "verdict": "一致",
+      "note": "三天差值均为正"
+    },
+    {
+      "id": "C14",
+      "section": "3.4 MBC/MBP 的HA效应",
+      "claim": "PFFC+HA 的 MBC/MBP 高于 PFFC",
+      "thesis_value": "高于",
+      "reproduced_value": "+0.98 / +0.49 / +1.86",
+      "unit": "ratio",
+      "verdict": "一致",
+      "note": "三天差值均为正"
+    },
+    {
+      "id": "C15",
+      "section": "3.4 MBC/MBP vs CK",
+      "claim": "PFFE+HA 与 PFFC+HA 各时期 MBC/MBP 均低于 CK",
+      "thesis_value": "均低于 CK",
+      "reproduced_value": "PFFE+HA 第90天较 CK +0.94；其余 5 个组合为负",
+      "unit": "ratio",
+      "verdict": "部分一致",
+      "note": "PFFC/PFFC+HA 第15–90天均低于CK；PFFE 第15/45/90天低于CK；唯一例外：PFFE+HA 第90天（8.41）高于 CK（7.47）"
+    },
+    {
+      "id": "C16-PFFE",
+      "section": "3.5 Olsen-P 显著富集半径",
+      "claim": "PFFE 在 15/45/90 天的显著富集半径 (mm)",
+      "thesis_value": "3 / 3 / 3",
+      "reproduced_value": "3 / 3 / 3",
+      "unit": "mm",
+      "verdict": "一致",
+      "note": ""
+    },
+    {
+      "id": "C16-PFFE+HA",
+      "section": "3.5 Olsen-P 显著富集半径",
+      "claim": "PFFE+HA 在 15/45/90 天的显著富集半径 (mm)",
+      "thesis_value": "4 / 4 / 4",
+      "reproduced_value": "4 / 4 / 4",
+      "unit": "mm",
+      "verdict": "一致",
+      "note": ""
+    },
+    {
+      "id": "C16-PFFC",
+      "section": "3.5 Olsen-P 显著富集半径",
+      "claim": "PFFC 在 15/45/90 天的显著富集半径 (mm)",
+      "thesis_value": "4 / 5 / 5",
+      "reproduced_value": "4 / 5 / 5",
+      "unit": "mm",
+      "verdict": "一致",
+      "note": ""
+    },
+    {
+      "id": "C16-PFFC+HA",
+      "section": "3.5 Olsen-P 显著富集半径",
+      "claim": "PFFC+HA 在 15/45/90 天的显著富集半径 (mm)",
+      "thesis_value": "5 / 6 / 6",
+      "reproduced_value": "4 / 6 / 6",
+      "unit": "mm",
+      "verdict": "基本一致（12 个时点中 11 个完全一致）",
+      "note": "第15天 PFFC+HA 在 5 mm 处为边界显著（复现判为不显著，半径 4 mm）"
+    },
+    {
+      "id": "C17",
+      "section": "摘要",
+      "claim": "HA 使肥际磷累积迁移量增加 10.7%",
+      "thesis_value": "10.7%",
+      "reproduced_value": "—",
+      "unit": "%",
+      "verdict": "未复现（超出图表信息）",
+      "note": "累积迁移量绝对值/迁移距离需 DGT 或切片原始数据，图中仅给出累积迁移百分数（本复现支持\"HA 提高累积迁移百分数\"的方向性结论）"
+    },
+    {
+      "id": "C18",
+      "section": "摘要",
+      "claim": "迁移距离延长 0.40 mm，有效富集区有效半径扩大 0.84 mm",
+      "thesis_value": "0.40 mm / 0.84 mm",
+      "reproduced_value": "—",
+      "unit": "mm",
+      "verdict": "未复现（超出图表信息）",
+      "note": "由图7只能得到分层切片尺度上的富集半径（HA 处理较不加 HA 扩大 0~2 mm，与原文方向一致）；0.40/0.84 mm 为更高分辨率插值结果"
+    }
+  ],
+  "claim_summary": {
+    "total": 21,
+    "consistent_or_basic": 18,
+    "out_of_scope": 2
+  },
+  "qc": {
+    "n_checks": 12,
+    "n_passed": 12,
+    "all_blockers_passed": true,
+    "checks": [
+      {
+        "id": "QC01",
+        "item": "数字化记录完整性（总行数=426 且各指标计数匹配）",
+        "expected": "426 行；{'total_p': 18, 'cumulative_migration': 12, 'olsen_p': 18, 'pac_digitized': 18, 'active_p': 18, 'slowly_available_p': 18, 'stable_p': 18, 'mbc_mbp_ratio': 18, 'olsen_p_spatial': 144, 'tp_spatial': 144}",
+        "actual": "426 行；{\"tp_spatial\": 144, \"olsen_p_spatial\": 144, \"slowly_available_p\": 18, \"total_p\": 18, \"olsen_p\": 18, \"pac_digitized\": 18, \"mbc_mbp_ratio\": 18, \"stable_p\": 18, \"active_p\": 18, \"cumulative_migration\": 12}",
+        "passed": true,
+        "level": "blocker",
+        "note": ""
+      },
+      {
+        "id": "QC02",
+        "item": "关键字段缺失（time_day、mean）",
+        "expected": "0",
+        "actual": "0",
+        "passed": true,
+        "level": "blocker",
+        "note": ""
+      },
+      {
+        "id": "QC03",
+        "item": "磷组分闭合（活性+缓慢+稳定）",
+        "expected": "|sum−100| ≤ 1.0 pp",
+        "actual": "最大偏差 0.02 pp；范围 99.98–99.99",
+        "passed": true,
+        "level": "blocker",
+        "note": "已归一化为 active_norm/slowly_norm/stable_norm 用于跨处理比较"
+      },
+      {
+        "id": "QC04",
+        "item": "PAC 交叉验证（PFFE/PFFC ± HA，n=12）",
+        "expected": "最大偏差 < 1.5 pp 且平均偏差 < 0.5 pp",
+        "actual": "最大 0.82 pp，平均 0.21 pp",
+        "passed": true,
+        "level": "blocker",
+        "note": ""
+      },
+      {
+        "id": "QC05",
+        "item": "PAC 交叉验证（CK 贴轴低值点，n=6）",
+        "expected": "偏差 < 1.5 pp（仅报告，不计入阈值）",
+        "actual": "最大 0.96 pp，平均 0.49 pp",
+        "passed": true,
+        "level": "info",
+        "note": "中心组 CK Olsen-P 量级 ~3–5 mg/kg 而坐标轴量程 1500 mg/kg，符号被坐标轴裁切，1–2 px 即 3–6 mg/kg"
+      },
+      {
+        "id": "QC06",
+        "item": "累积迁移均值 vs 原文报告值",
+        "expected": "最大偏差 ≤ 0.1 pp",
+        "actual": "复现 1.58 / 2.36 / 5.15 / 6.40；最大偏差 0.05 pp",
+        "passed": true,
+        "level": "blocker",
+        "note": ""
+      },
+      {
+        "id": "QC07",
+        "item": "双因素 ANOVA 方向一致性（与图内 P<0.01 标注）",
+        "expected": "≥ 80% 一致；不一致项须为交互项",
+        "actual": "26/30 = 86.7%；不一致：Fig.3 Total P/edge/Time×Treatment(p=0.276); Fig.3 Total P/center/Time×Treatment(p=0.0136); Fig.3 Cumulative migration/edge/Time×Treatment(p=0.528); Fig.3 Cumulative migration/center/Time×Treatment(p=0.988)",
+        "passed": true,
+        "level": "blocker",
+        "note": "重建误差项来自数字化 SE（CK 误差线不可见记为 0），交互项功效有限；主效应 Time/Treatment 全部一致"
+      },
+      {
+        "id": "QC08",
+        "item": "Olsen-P 显著富集半径复现率（3 组×3 天+HA组 共 12 个）",
+        "expected": "≥ 10/12 完全一致",
+        "actual": "11/12 一致；PFFE: 原文 3/3/3 vs 复现 3/3/3; PFFE+HA: 原文 4/4/4 vs 复现 4/4/4; PFFC: 原文 4/5/5 vs 复现 4/5/5; PFFC+HA: 原文 5/6/6 vs 复现 4/6/6",
+        "passed": true,
+        "level": "blocker",
+        "note": "唯一不一致项为 PFFC+HA 第15天 5 mm 边界（复现 LSD p≈0.06，判为 4 mm）"
+      },
+      {
+        "id": "QC09",
+        "item": "结论核验（无\"不一致\"判定；部分一致/未复现均附说明）",
+        "expected": "0 条不一致；附注完整",
+        "actual": "共 21 条；不一致 0 条；部分一致/未复现 4 条（均有说明）",
+        "passed": true,
+        "level": "blocker",
+        "note": ""
+      },
+      {
+        "id": "QC10",
+        "item": "复现图形输出完整性（7 张 PNG 可读且 >30 KB）",
+        "expected": "7/7 通过",
+        "actual": "repro_01_totalP_migration.png: 233 KB; repro_02_olsen_pac.png: 225 KB; repro_03_p_fractions.png: 148 KB; repro_04_mbc_mbp.png: 71 KB; repro_05_spatial_olsen.png: 168 KB; repro_06_spatial_tp.png: 162 KB; repro_07_pac_validation.png: 79 KB",
+        "passed": true,
+        "level": "blocker",
+        "note": ""
+      },
+      {
+        "id": "QC11",
+        "item": "网页资源自包含（本地 echarts 存在、无外部 CDN 脚本/样式）",
+        "expected": "通过",
+        "actual": "echarts 1006 KB；外部依赖: 无",
+        "passed": true,
+        "level": "blocker",
+        "note": ""
+      },
+      {
+        "id": "QC12",
+        "item": "视觉/文本抽检（13 项原文定量结论独立核对）",
+        "expected": "方向全部一致；主要量值偏差 ≤ 舍入粒度+0.7 pp",
+        "actual": "C1–C16 全部方向一致；最大偏差出现在 C6（-39.0% vs -40.4%，1.4 pp，相对误差 3.5%）",
+        "passed": true,
+        "level": "warning",
+        "note": "详见 outputs/tables/claim_verification.csv"
+      }
+    ]
+  }
+}

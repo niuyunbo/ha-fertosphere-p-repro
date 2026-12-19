@@ -1,0 +1,48 @@
+{
+  "n_raw_records": 426,
+  "n_records_with_missing_numeric": 0,
+  "pac_validation": {
+    "n_pairs": 18,
+    "n_pairs_included_in_qc": 12,
+    "mean_abs_diff_pp_all": 0.306,
+    "mean_abs_diff_pp_included": 0.213,
+    "max_abs_diff_pp_included": 0.82,
+    "max_abs_diff_pp_all": 0.958,
+    "max_abs_diff_row_included": {
+      "group": "edge",
+      "treatment": "PFFE+HA",
+      "time_day": 15,
+      "total_p_g_kg": 0.825,
+      "total_p_se": 0.011,
+      "olsen_p_mg_kg": 195.356,
+      "olsen_p_se": 12.541,
+      "pac_calc": 23.67951515151515,
+      "pac_digitized": 24.5,
+      "diff_pp": -0.820484848484849,
+      "included_in_qc": true
+    },
+    "note_cn": "CK 的 Olsen-P 紧贴纵轴、数据点符号被坐标轴裁切，低值区像素读数不确定度大（~1–2 px 即 3–6 mg/kg），因此阈值判定仅针对 PFFE/PFFC/PFFE+HA/PFFC+HA 处理；CK 的 PAC 交叉核对偏差 <1 pp。",
+    "pass_threshold_pp": 1.5,
+    "passed": true
+  },
+  "p_fractions_closure": {
+    "sum_min": 99.98,
+    "sum_max": 99.99,
+    "max_abs_dev_from_100": 0.02,
+    "pass_threshold_pp": 1.0,
+    "passed": true,
+    "action": "normalized to 100% (active_norm/slowly_norm/stable_norm) for across-treatment comparison"
+  },
+  "cumulative_migration_means": {
+    "PFFE": 1.58,
+    "PFFE+HA": 2.36,
+    "PFFC": 5.15,
+    "PFFC+HA": 6.4
+  },
+  "thesis_reported_means": {
+    "PFFE": 1.6,
+    "PFFE+HA": 2.4,
+    "PFFC": 5.1,
+    "PFFC+HA": 6.4
+  }
+}

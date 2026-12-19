@@ -1,0 +1,147 @@
+{
+  "skill": {
+    "name": "ha-fertosphere-repro",
+    "version": "1.0.0",
+    "path": "skills/ha-fertosphere-repro/SKILL.md"
+  },
+  "invoker": "analysis/run_all.py",
+  "started_at": "2026-12-19T13:24:54.579659+08:00",
+  "finished_at": "2026-12-19T13:25:12.494347+08:00",
+  "duration_s": 17.91,
+  "python": "3.12.11",
+  "platform": "Linux-6.6.95.bck.4-rc6-amd64-x86_64-with-glibc2.35",
+  "steps": [
+    {
+      "step": "Step 1 数字化",
+      "script": "analysis/00_digitize_figures.py",
+      "description": "图形数字化：刻度标定 + 颜色分割，输出 426 行原始数字化表",
+      "returncode": 0,
+      "duration_s": 9.66,
+      "outputs": [
+        "data/raw/digitized_plot_data.csv"
+      ],
+      "outputs_missing": [],
+      "stdout_tail": [
+        "[OK] wrote 426 digitized records -> /home/user/Doubao/chats/38461106421412098/ha-fertosphere-p-repro/data/raw/digitized_plot_data.csv"
+      ]
+    },
+    {
+      "step": "Step 2 预处理",
+      "script": "analysis/01_preprocess.py",
+      "description": "类型规范化、PAC 派生与交叉验证、磷组分闭合校验、派生指标",
+      "returncode": 0,
+      "duration_s": 0.43,
+      "outputs": [
+        "data/processed/tidy_measurements.csv",
+        "data/processed/pac_validation.csv",
+        "data/processed/p_fractions_wide.csv",
+        "data/processed/derived_indicators.csv"
+      ],
+      "outputs_missing": [],
+      "stdout_tail": [
+        "            mbc_mbp_HA_vs_CK   PFFC   PFFC+HA vs CK       45  -3.91 ratio                 -",
+        "       mbc_mbp_HA_minus_base   PFFC PFFC+HA vs PFFC       90   1.86 ratio                 +",
+        "            mbc_mbp_HA_vs_CK   PFFC   PFFC+HA vs CK       90  -1.43 ratio                 -"
+      ]
+    },
+    {
+      "step": "Step 3 统计",
+      "script": "analysis/02_statistics.py",
+      "description": "汇总统计量双因素 ANOVA 重建 + 空间富集 LSD 检验 + 富集半径判定",
+      "returncode": 0,
+      "duration_s": 1.08,
+      "outputs": [
+        "outputs/tables/anova_reconstructed.csv",
+        "outputs/tables/spatial_significance.csv",
+        "outputs/tables/spatial_enriched_radius.csv"
+      ],
+      "outputs_missing": [],
+      "stdout_tail": [
+        "                      PFFC+HA    5.0  6.0  6.0",
+        "                PFFE  PFFE       2.0  3.0  3.0",
+        "                      PFFE+HA    3.0  3.0  4.0"
+      ]
+    },
+    {
+      "step": "Step 4 结论核验",
+      "script": "analysis/03_claims.py",
+      "description": "21 条原文定量结论逐条核对",
+      "returncode": 0,
+      "duration_s": 0.38,
+      "outputs": [
+        "outputs/tables/claim_verification.csv"
+      ],
+      "outputs_missing": [],
+      "stdout_tail": [
+        "        C18                 摘要     0.40 mm / 0.84 mm                                 —    mm            未复现（超出图表信息）",
+        "",
+        "Summary: {'total': 21, 'consistent_or_basic': 18, 'out_of_scope': 2}"
+      ]
+    },
+    {
+      "step": "Step 5 复现绘图",
+      "script": "analysis/04_figures.py",
+      "description": "matplotlib 重绘 7 张复现图",
+      "returncode": 0,
+      "duration_s": 3.81,
+      "outputs": [
+        "outputs/figures/repro_01_totalP_migration.png",
+        "outputs/figures/repro_02_olsen_pac.png",
+        "outputs/figures/repro_03_p_fractions.png",
+        "outputs/figures/repro_04_mbc_mbp.png",
+        "outputs/figures/repro_05_spatial_olsen.png",
+        "outputs/figures/repro_06_spatial_tp.png",
+        "outputs/figures/repro_07_pac_validation.png"
+      ],
+      "outputs_missing": [],
+      "stdout_tail": [
+        "   repro_05_spatial_olsen.png",
+        "   repro_06_spatial_tp.png",
+        "   repro_07_pac_validation.png"
+      ]
+    },
+    {
+      "step": "Step 6 质量门（初检）",
+      "script": "analysis/05_qc.py",
+      "description": "执行 QC01–QC12 质量检查（阻断级失败即中止；网页资源检查在导出后复核）",
+      "returncode": 0,
+      "duration_s": 0.57,
+      "outputs": [
+        "outputs/tables/qc_checks.csv",
+        "outputs/qc_report.json"
+      ],
+      "outputs_missing": [],
+      "stdout_tail": [
+        "QC12               视觉/文本抽检（13 项原文定量结论独立核对）    True warning                                                                                                                                                                                   C1–C16 全部方向一致；最大偏差出现在 C6（-39.0% vs -40.4%，1.4 pp，相对误差 3.5%）",
+        "",
+        "QC passed 12/12; blockers failed: []"
+      ]
+    },
+    {
+      "step": "Step 7 导出网页数据",
+      "script": "analysis/06_export_site_data.py",
+      "description": "导出交互图表 JSON 与图片资源到 docs/",
+      "returncode": 0,
+      "duration_s": 0.78,
+      "outputs": [
+        "docs/assets/data/charts.json",
+        "docs/assets/data/anova.json",
+        "docs/assets/data/claims.json",
+        "docs/assets/data/qc.json",
+        "docs/assets/data/meta.json"
+      ],
+      "outputs_missing": [],
+      "stdout_tail": [
+        "[OK] site data exported to /home/user/Doubao/chats/38461106421412098/ha-fertosphere-p-repro/docs/assets/data",
+        "    ['anova.json', 'charts.json', 'claims.json', 'invocation.json', 'meta.json', 'qc.json']"
+      ]
+    }
+  ],
+  "qc_gate": {
+    "passed": true,
+    "n_checks": 12,
+    "n_passed": 12,
+    "all_blockers_passed": true,
+    "blockers_failed": []
+  }
+}

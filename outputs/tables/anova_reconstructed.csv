@@ -1,0 +1,41 @@
+dataset,variable,group,source,df,SS,MS,F,p,partial_eta2,significant_0_01,published_annotation
+Fig.3 Total P,total_p,edge,Time,2,0.002,0.001,6.39,0.00799,0.415,True,all P<0.01
+Fig.3 Total P,total_p,edge,Treatment,2,0.526,0.263,1347.76,2.49e-20,0.993,True,all P<0.01
+Fig.3 Total P,total_p,edge,Time×Treatment,4,0.001,0.0,1.39,0.276,0.237,False,all P<0.01
+Fig.3 Total P,total_p,edge,Residual(error),18,0.004,0.0,,,,,
+Fig.3 Total P,total_p,center,Time,2,0.269,0.135,16.13,9.7e-05,0.642,True,all P<0.01
+Fig.3 Total P,total_p,center,Treatment,2,6.549,3.275,392.37,1.43e-15,0.978,True,all P<0.01
+Fig.3 Total P,total_p,center,Time×Treatment,4,0.142,0.035,4.24,0.0136,0.485,False,all P<0.01
+Fig.3 Total P,total_p,center,Residual(error),18,0.15,0.008,,,,,
+Fig.4 Olsen-P,olsen_p,edge,Time,2,5894.283,2947.141,35.56,5.6e-07,0.798,True,all P<0.01
+Fig.4 Olsen-P,olsen_p,edge,Treatment,2,184574.348,92287.174,1113.43,1.37e-19,0.992,True,all P<0.01
+Fig.4 Olsen-P,olsen_p,edge,Time×Treatment,4,3142.317,785.579,9.48,0.000264,0.678,True,all P<0.01
+Fig.4 Olsen-P,olsen_p,edge,Residual(error),18,1491.934,82.885,,,,,
+Fig.4 Olsen-P,olsen_p,center,Time,2,940209.07,470104.535,204.56,4.19e-13,0.958,True,all P<0.01
+Fig.4 Olsen-P,olsen_p,center,Treatment,2,2002421.029,1001210.515,435.67,5.7e-16,0.98,True,all P<0.01
+Fig.4 Olsen-P,olsen_p,center,Time×Treatment,4,476195.114,119048.779,51.8,1.23e-09,0.92,True,all P<0.01
+Fig.4 Olsen-P,olsen_p,center,Residual(error),18,41365.292,2298.072,,,,,
+Fig.3 Cumulative migration,cumulative_migration,edge,Time,2,1.301,0.65,7.45,0.0079,0.554,True,all P<0.01
+Fig.3 Cumulative migration,cumulative_migration,edge,Treatment,1,2.764,2.764,31.64,0.000112,0.725,True,all P<0.01
+Fig.3 Cumulative migration,cumulative_migration,edge,Time×Treatment,2,0.118,0.059,0.67,0.528,0.101,False,all P<0.01
+Fig.3 Cumulative migration,cumulative_migration,edge,Residual(error),12,1.048,0.087,,,,,
+Fig.3 Cumulative migration,cumulative_migration,center,Time,2,3.867,1.933,9.33,0.00359,0.609,True,all P<0.01
+Fig.3 Cumulative migration,cumulative_migration,center,Treatment,1,7.016,7.016,33.87,8.22e-05,0.738,True,all P<0.01
+Fig.3 Cumulative migration,cumulative_migration,center,Time×Treatment,2,0.005,0.003,0.01,0.988,0.002,False,all P<0.01
+Fig.3 Cumulative migration,cumulative_migration,center,Residual(error),12,2.486,0.207,,,,,
+Fig.6 MBC/MBP ratio,mbc_mbp_ratio,PFFE,Time,2,21.94,10.97,16.28,9.18e-05,0.644,True,all P<0.01
+Fig.6 MBC/MBP ratio,mbc_mbp_ratio,PFFE,Treatment,2,75.33,37.665,55.9,1.9e-08,0.861,True,all P<0.01
+Fig.6 MBC/MBP ratio,mbc_mbp_ratio,PFFE,Time×Treatment,4,33.068,8.267,12.27,5.47e-05,0.732,True,all P<0.01
+Fig.6 MBC/MBP ratio,mbc_mbp_ratio,PFFE,Residual(error),18,12.127,0.674,,,,,
+Fig.6 MBC/MBP ratio,mbc_mbp_ratio,PFFC,Time,2,2.356,1.178,7.08,0.0054,0.44,True,all P<0.01
+Fig.6 MBC/MBP ratio,mbc_mbp_ratio,PFFC,Treatment,2,104.784,52.392,314.78,9.91e-15,0.972,True,all P<0.01
+Fig.6 MBC/MBP ratio,mbc_mbp_ratio,PFFC,Time×Treatment,4,12.505,3.126,18.78,3.11e-06,0.807,True,all P<0.01
+Fig.6 MBC/MBP ratio,mbc_mbp_ratio,PFFC,Residual(error),18,2.996,0.166,,,,,
+Fig.4 PAC (computed),pac_calc,edge,Time,2,57.379,28.689,22.91,1.13e-05,0.718,True,all P<0.01
+Fig.4 PAC (computed),pac_calc,edge,Treatment,2,2315.766,1157.883,924.69,7.18e-19,0.99,True,all P<0.01
+Fig.4 PAC (computed),pac_calc,edge,Time×Treatment,4,29.045,7.261,5.8,0.00352,0.563,True,all P<0.01
+Fig.4 PAC (computed),pac_calc,edge,Residual(error),18,22.539,1.252,,,,,
+Fig.4 PAC (computed),pac_calc,center,Time,2,2278.877,1139.438,95.41,2.63e-10,0.914,True,all P<0.01
+Fig.4 PAC (computed),pac_calc,center,Treatment,2,6421.034,3210.517,268.84,3.93e-14,0.968,True,all P<0.01
+Fig.4 PAC (computed),pac_calc,center,Time×Treatment,4,1144.157,286.039,23.95,5.31e-07,0.842,True,all P<0.01
+Fig.4 PAC (computed),pac_calc,center,Residual(error),18,214.958,11.942,,,,,

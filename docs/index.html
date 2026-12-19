@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>腐殖酸如何提升磷肥肥际的磷素有效性？——核心图表复现与交互可视化</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Ccircle cx=%2732%27 cy=%2732%27 r=%2730%27 fill=%27%231f5d4a%27/%3E%3Ctext x=%2732%27 y=%2744%27 font-size=%2736%27 text-anchor=%27middle%27 fill=%27%23f3c969%27%3EP%3C/text%3E%3C/svg%3E">
+<meta name="description" content="课程作业复现项目：对《腐殖酸对磷肥肥际中心/边缘磷素有效性的影响》核心图表（图3–图7）进行数据数字化、统计重建、复现绘图与交互可视化。">
+<link rel="stylesheet" href="assets/css/style.css">
+<script src="assets/js/echarts.min.js"></script>
+<script defer src="assets/js/app.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand"><span class="dot">P</span> HA·Fertosphere <span style="font-weight:500;color:#6b7f73">| 复现工作台</span></div>
+    <nav class="nav">
+      <a href="#overview">项目概览</a>
+      <a href="#charts">交互图表</a>
+      <a href="#gallery">原文 vs 复现</a>
+      <a href="#stats">统计检验</a>
+      <a href="#claims">结论核验</a>
+      <a href="#qc">质量检查</a>
+      <a href="#skill">SKILL 工作流</a>
+      <a href="#" data-repo-link target="_blank" rel="noopener">GitHub 仓库 ↗</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="hero-inner">
+    <span class="eyebrow">AI for Science · 课程作业复现项目</span>
+    <h1>腐殖酸如何提升磷肥肥际的磷素有效性？<br><em>把一篇毕业论文的核心图表变成可交互的复现分析</em></h1>
+    <p class="lead">以安徽农业大学本科毕业论文《腐殖酸对磷肥肥际中心/边缘磷素有效性的影响》为复现对象，从 10 张论文图中数字化提取 426 个数据点，重建双因素方差分析与空间富集检验，重绘 7 张复现图，并逐条核对 21 条原文结论——全部流程由仓库内自建的 <code>ha-fertosphere-repro</code> SKILL 驱动。</p>
+    <div class="badges">
+      <span class="badge">📄 原文：图3–图7 五组核心图</span>
+      <span class="badge">🔬 426 个数字化数据点</span>
+      <span class="badge">🧪 汇总统计量 ANOVA 重建</span>
+      <span class="badge">🌐 纯静态 · 零外部依赖 · GitHub Pages</span>
+    </div>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="#charts">▶ 开始交互探索</a>
+      <a class="btn btn-ghost" href="#skill">查看自建 SKILL 工作流</a>
+      <a class="btn btn-ghost" href="#" data-repo-link target="_blank" rel="noopener">GitHub 源码 ↗</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hstat"><b>426</b><span>数字化数据点（mean ± SE）</span></div>
+      <div class="hstat"><b>10 → 7</b><span>10 张原文图 → 7 张重绘复现图</span></div>
+      <div class="hstat"><b>21</b><span>条原文定量结论逐条核验</span></div>
+      <div class="hstat"><b id="heroQc">12 / 12</b><span>项质量检查全部通过</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= KEY FINDINGS ================= -->
+<div class="wrap">
+  <div class="findings" aria-label="核心结果速览">
+    <div class="finding">
+      <div class="f-label">肥际磷累积迁移（15–90 天均值）</div>
+      <div class="f-num">1.58% → 2.36% <small>（边缘）</small></div>
+      <div class="f-desc">添加腐殖酸后，PFFE 组提高 <b>+0.78 个百分点</b>；PFFC 组由 <b>5.15% → 6.40%</b>（+1.25 pp）。原文报告为 1.6/2.4/5.1/6.4%。</div>
+    </div>
+    <div class="finding">
+      <div class="f-label">磷活化系数 PAC 降幅（90 天 vs 45 天）</div>
+      <div class="f-num">−13.4% <small>vs</small> −10.2%</div>
+      <div class="f-desc">加 HA 的 PFFE+HA 处理磷活化系数下降更慢；复现的 4 条 PAC 相对降幅与原文报告值最大相差 <b>1.4 个百分点</b>。</div>
+    </div>
+    <div class="finding">
+      <div class="f-label">稳定磷相对含量（PFFE+HA 较 PFFE）</div>
+      <div class="f-num">−1.07 / −0.71 / −1.30 <small>pp</small></div>
+      <div class="f-desc">第 15/45/90 天稳定磷占比均下降，原文报告为 −1.0 / −0.7 / −1.3 pp；中心 PFFC 组为 −2.79 / −2.49 / −0.06 pp（原文 −2.8 / −2.4 / −0.1）。</div>
+    </div>
+    <div class="finding">
+      <div class="f-label">Olsen-P 显著富集半径（第 15 天）</div>
+      <div class="f-num">3 → 4 mm <small>（边缘）</small></div>
+      <div class="f-desc">PFFE+HA 在整个 90 天保持 <b>0–4 mm</b>，而 PFFE 为 0–3 mm；PFFC+HA 在第 45/90 天扩大到 <b>0–6 mm</b>。12 个时点-处理组合中 11 个与原文完全一致。</div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= OVERVIEW ================= -->
+<section class="block" id="overview">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">01 · Project Overview</div>
+        <h2>复现什么？为什么值得复现？</h2>
+        <p>原文通过模拟磷肥肥际微域（PFF）的培养试验（两种施磷水平 × 添加/不添加腐殖酸 × 3 个培养时期，每处理 3 个重复），研究腐殖酸对肥料磷迁移、形态转化与生物固定的影响。我们选择其最核心的 5 组图。 </p>
+      </div>
+      <span class="tag purple">课程作业 · 自建 SKILL 驱动</span>
+    </div>
+    <div class="overview-grid">
+      <div class="card pad">
+        <span class="tag">研究问题与复现范围</span>
+        <div class="qlist">
+          <div class="qitem"><b>Q1</b><div><b>迁移</b>：腐殖酸是否促进肥际磷向周围土壤迁移、提高累积迁移百分数？（图3）</div></div>
+          <div class="qitem"><b>Q2</b><div><b>有效性</b>：腐殖酸是否提高 Olsen-P 口径的磷活化系数 PAC、延缓磷的无效化？（图4）</div></div>
+          <div class="qitem"><b>Q3</b><div><b>形态</b>：腐殖酸是否降低稳定磷占比、提高活性磷占比？（图5）</div></div>
+          <div class="qitem"><b>Q4</b><div><b>微生物固持</b>：腐殖酸是否提高 MBC/MBP 比值（即降低微生物对磷的相对固持）？（图6）</div></div>
+          <div class="qitem"><b>Q5</b><div><b>空间分布</b>：腐殖酸是否扩大肥际周围 Olsen-P / TP 的显著富集半径？（图7）</div></div>
+        </div>
+        <div class="quote">原文摘要结论：与对照相比，HA 使肥际源磷 90 天内累积迁移量增加 10.7%、迁移距离延长 0.40 mm、有效富磷区半径扩大 0.84 mm。本复现聚焦<b>图表可直接支撑的统计结论</b>；摘要中依赖 DGT/插值原始数据的指标在结论核验表中标注为“未复现（超出图表信息）”。</div>
+        <p class="note"><b>方法诚实性声明：</b>原文未公开原始重复数据，仅公开了图形（均值 ± 标准误，n=3）。本项目的全部数值均由高分辨率图形数字化得到（分辨率约 0.3%–1% 满量程），双因素方差分析由“均值±SE”重建（SD = SE×√n），属于 <b>summary-data ANOVA</b>，并非原始数据的重分析；详情见“质量检查”与 SKILL 文档。</p>
+      </div>
+      <div class="card pad">
+        <span class="tag amber">复现对象与数据来源</span>
+        <table style="margin-top:10px">
+          <tbody>
+            <tr><th style="width:92px">论文题目</th><td>腐殖酸对磷肥肥际中心/边缘磷素有效性的影响</td></tr>
+            <tr><th>作者 / 指导</th><td>牛韵博 / 景建元</td></tr>
+            <tr><th>单位 / 年份</th><td>安徽农业大学 · 2026 届本科毕业论文（设计）</td></tr>
+            <tr><th>试验设计</th><td>CK、PFFE、PFFE+HA（边缘施磷水平 1.28 g P₂O₅/kg）、PFFC、PFFC+HA（中心施磷水平 4.53 g P₂O₅/kg）；培养 15/45/90 天；每处理 3 个重复</td></tr>
+            <tr><th>供试土壤</th><td>潮土：Olsen-P 4.00 mg/kg，全磷 0.65 g/kg，有机质 4.05 g/kg，pH 8.02，碳酸钙 77.42 g/kg</td></tr>
+            <tr><th>原文图表</th><td>图3（总磷/累积迁移）、图4（Olsen-P/PAC）、图5（磷组分）、图6（MBC/MBP）、图7（空间分布）</td></tr>
+          </tbody>
+        </table>
+        <div class="formula" style="margin-top:14px"><b>磷活化系数：</b> PAC (%) = Olsen-P (mg/kg) ÷ [TP (g/kg) × 1000] × 100。我们用图3 的 TP 与图4 的 Olsen-P 独立计算 PAC，再与图4 下排直接给出的 PAC 逐点比对，作为数字化精度的独立“金标准”校验（12 个处理点平均绝对偏差 0.21 pp）。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= INTERACTIVE CHARTS ================= -->
+<section class="block" id="charts">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">02 · Interactive Figures</div>
+        <h2>交互式复现图表</h2>
+        <p>所有图形由数字化数据实时重绘，可切换处理组、指标与培养时间；悬停查看均值、标准误与样本量。误差线为 ±SE（n=3，由图中误差线数字化得到）。</p>
+      </div>
+      <div class="legend-inline">
+        <span><i style="background:#595959"></i>CK</span>
+        <span><i style="background:#7a5aa6"></i>不加 HA（PFFE / PFFC）</span>
+        <span><i style="background:#3f9a55"></i>添加 HA（+HA）</span>
+      </div>
+    </div>
+
+    <!-- Chart 1 -->
+    <div class="card chart-card">
+      <div class="chart-head">
+        <div>
+          <h3>图3 · 肥际土层总磷与磷的累积迁移</h3>
+          <div class="sub">总磷随培养时间下降、累积迁移百分数上升；添加 HA 的处理总磷更低、累积迁移更高。</div>
+        </div>
+        <div class="controls" id="ctrl-line1">
+          <button class="seg active" data-view="total_edge">总磷 · 边缘</button>
+          <button class="seg" data-view="total_center">总磷 · 中心</button>
+          <button class="seg" data-view="mig_edge">累积迁移 · 边缘</button>
+          <button class="seg" data-view="mig_center">累积迁移 · 中心</button>
+        </div>
+      </div>
+      <div id="chart-line1" class="chart"></div>
+      <div class="chart-foot"><span id="foot-line1">单位：g/kg；误差线 ±SE（n=3）。虚线为原文正文报告的均值参照。</span></div>
+    </div>
+
+    <!-- Chart 2 -->
+    <div class="card chart-card">
+      <div class="chart-head">
+        <div>
+          <h3>图4 · 肥际土层 Olsen-P 与磷活化系数 PAC</h3>
+          <div class="sub">PAC 视图中的实心圆点为“Olsen-P ÷ TP”计算值，空心菱形为图4 下排直接数字化的 PAC——两者应落在同一点上。</div>
+        </div>
+        <div class="controls" id="ctrl-line2">
+          <button class="seg active" data-view="olsen_edge">Olsen-P · 边缘</button>
+          <button class="seg" data-view="olsen_center">Olsen-P · 中心</button>
+          <button class="seg" data-view="pac_edge">PAC · 边缘</button>
+          <button class="seg" data-view="pac_center">PAC · 中心</button>
+        </div>
+      </div>
+      <div id="chart-line2" class="chart"></div>
+      <div class="chart-foot"><span id="foot-line2">单位：Olsen-P mg/kg；PAC %。误差线 ±SE；PAC 的 SE 由 Olsen-P 与 TP 的 SE 按比值传播近似。</span></div>
+    </div>
+
+    <!-- Chart 3 -->
+    <div class="card chart-card">
+      <div class="chart-head">
+        <div>
+          <h3>图5 · 肥际土层磷组分构成（占全磷百分比）</h3>
+          <div class="sub">点击图例可隐藏/显示某一组分。稳定磷（紫）占主导；添加 HA 后活性磷（橙）占比升高、稳定磷占比下降。</div>
+        </div>
+        <div class="controls" id="ctrl-pf">
+          <button class="seg active" data-group="PFFE">边缘组 · PFFE</button>
+          <button class="seg" data-group="PFFC">中心组 · PFFC</button>
+        </div>
+      </div>
+      <div id="chart-pfractions" class="chart tall"></div>
+      <div class="chart-foot"><span>活性磷 = H₂O-Pᵢ + NaHCO₃-Pᵢ/Pₒ；中度活性磷（缓慢有效）= NaOH-Pᵢ/Pₒ；稳定磷 = HCl-Pᵢ + Residual-Pᵢ。各柱三组分之和经闭合校验为 99.98–99.99%，已归一化到 100%。</span></div>
+    </div>
+
+    <!-- Chart 4 -->
+    <div class="card chart-card">
+      <div class="chart-head">
+        <div>
+          <h3>图6 · 微生物生物量碳磷比（MBC/MBP）</h3>
+          <div class="sub">MBC/MBP 越低，代表微生物生物量相对富磷（越可能固持磷）。添加 HA 显著提高该比值，使其向 CK 靠拢。</div>
+        </div>
+        <div class="controls" id="ctrl-mbc">
+          <button class="seg active" data-group="PFFE">边缘组 · PFFE</button>
+          <button class="seg" data-group="PFFC">中心组 · PFFC</button>
+        </div>
+      </div>
+      <div id="chart-mbc" class="chart short"></div>
+      <div class="chart-foot"><span>单位：比值（无量纲）；误差线 ±SE（n=3）。注意：PFFE+HA 第 90 天（8.41）高于同天 CK（7.47），是原文“均低于 CK”表述的唯一例外。</span></div>
+    </div>
+
+    <!-- Chart 5 -->
+    <div class="card chart-card">
+      <div class="chart-head">
+        <div>
+          <h3>图7 · 肥际周围土壤 Olsen-P / 总磷的空间分布浏览器</h3>
+          <div class="sub">选择指标、肥际组与培养天数，查看距肥际界面 1–8 mm 处三个处理的含量；标题下方给出复现的“显著富集半径”（从 1 mm 起连续显著高于 CK 的最大距离）。</div>
+        </div>
+        <div class="controls" id="ctrl-spatial">
+          <button class="seg active" data-var="olsen_p_spatial">Olsen-P</button>
+          <button class="seg" data-var="tp_spatial">总磷 TP</button>
+        </div>
+      </div>
+      <div class="controls" style="margin: 4px 0 8px" id="ctrl-spatial-sub">
+        <button class="seg active" data-group="PFFE">边缘组 · PFFE</button>
+        <button class="seg" data-group="PFFC">中心组 · PFFC</button>
+        <button class="seg active" data-day="15">第 15 天</button>
+        <button class="seg" data-day="45">第 45 天</button>
+        <button class="seg" data-day="90">第 90 天</button>
+      </div>
+      <div class="radius-chips" id="radius-chips"></div>
+      <div id="chart-spatial" class="chart tall"></div>
+      <div class="chart-foot"><span>显著性判定：每个“指标×组×天×距离”下对 3 个处理做合并误差单因素方差分析（df_error=6），LSD 对比各处理与同距离 CK（p&lt;0.05 且差值&gt;0）。原文图7 以 a/b/c 字母标注多重比较，方法细节以其论文为准。</span></div>
+    </div>
+
+    <!-- Chart 6 -->
+    <div class="card chart-card">
+      <div class="chart-head">
+        <div>
+          <h3>复现一致性校验 · PAC 计算值 vs 图4 数字化值</h3>
+          <div class="sub">若数字化与派生计算都正确，所有点应落在 1:1 虚线上。蓝点：4 个施肥处理（n=12）；橙三角：CK 贴轴低值点（n=6，量程 1500 mg/kg 下 Olsen-P 符号被坐标轴裁切，单列说明）。</div>
+        </div>
+      </div>
+      <div id="chart-validation" class="chart short"></div>
+      <div class="chart-foot"><span id="foot-validation"></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GALLERY ================= -->
+<section class="block" id="gallery">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">03 · Source vs Reproduction</div>
+        <h2>原文图 vs 复现图对照</h2>
+        <p>左侧为论文原图（由 DOCX 内嵌矢量 EMF 渲染），右侧为用数字化数据通过 matplotlib 重绘的复现图。点击“放大查看”可查看高清静态复现图。</p>
+      </div>
+    </div>
+    <div class="gallery">
+      <div class="card gcard">
+        <h3>图3 · 总磷与累积迁移百分数</h3>
+        <p class="gdesc">复现：PFFE+HA 总磷低于 PFFE（0.826 vs 0.981 g/kg，第15天）；累积迁移均值 1.58/2.36/5.15/6.40%（原文 1.6/2.4/5.1/6.4%）。</p>
+        <div class="compare">
+          <figure><div class="multi"><img src="assets/source/source_fig3_totalP.png" alt="原文图3 总磷"><img src="assets/source/source_fig3_migration.png" alt="原文图3 累积迁移"></div><figcaption>原文 · 图3（上下两排）</figcaption></figure>
+          <figure><img src="assets/figures/repro_01_totalP_migration.png" alt="复现图3"><figcaption>复现 · 重新绘制（数据数字化后重绘）</figcaption></figure>
+        </div>
+        <details class="zoom"><summary>放大查看复现图</summary><img src="assets/figures/repro_01_totalP_migration.png" alt="复现图3 大图" style="margin-top:8px;border-radius:12px"></details>
+      </div>
+      <div class="card gcard">
+        <h3>图4 · Olsen-P 与磷活化系数 PAC</h3>
+        <p class="gdesc">复现：PAC 相对降幅 PFFE −13.8%/−13.4%、PFFE+HA −12.4%/−10.2%、PFFC −39.6%/−39.0%、PFFC+HA −40.3%/−39.4%（原文 −13.8/−14.0、−13.1/−10.0、−39.5/−40.4、−40.7/−39.7）。</p>
+        <div class="compare">
+          <figure><img src="assets/source/source_fig4_olsen_pac.png" alt="原文图4"><figcaption>原文 · 图4（A/B Olsen-P，C/D PAC）</figcaption></figure>
+          <figure><img src="assets/figures/repro_02_olsen_pac.png" alt="复现图4"><figcaption>复现 · 实心点为计算 PAC，空心菱形为数字化 PAC</figcaption></figure>
+        </div>
+        <details class="zoom"><summary>放大查看复现图</summary><img src="assets/figures/repro_02_olsen_pac.png" alt="复现图4 大图" style="margin-top:8px;border-radius:12px"></details>
+      </div>
+      <div class="card gcard">
+        <h3>图5 · 磷组分构成</h3>
+        <p class="gdesc">复现：PFFE+HA 稳定磷较 PFFE 低 1.07/0.71/1.30 pp（原文 1.0/0.7/1.3）；PFFC+HA 低 2.79/2.49/0.06 pp（原文 2.8/2.4/0.1）。</p>
+        <div class="compare">
+          <figure><div class="multi"><img src="assets/source/source_fig5_edge.png" alt="原文图5 边缘"><img src="assets/source/source_fig5_center.png" alt="原文图5 中心"></div><figcaption>原文 · 图5（左：边缘组；右：中心组）</figcaption></figure>
+          <figure><img src="assets/figures/repro_03_p_fractions.png" alt="复现图5"><figcaption>复现 · 归一化堆叠柱（标注为四舍五入整数）</figcaption></figure>
+        </div>
+        <details class="zoom"><summary>放大查看复现图</summary><img src="assets/figures/repro_03_p_fractions.png" alt="复现图5 大图" style="margin-top:8px;border-radius:12px"></details>
+      </div>
+      <div class="card gcard">
+        <h3>图6 · MBC/MBP 比值</h3>
+        <p class="gdesc">复现：三种时期 HA 处理的 MBC/MBP 均高于不加 HA（差值 +0.49 ~ +2.63），但 PFFE+HA 第 90 天（8.41）高于 CK（7.47），为原文表述的唯一例外。</p>
+        <div class="compare">
+          <figure><img src="assets/source/source_fig6_mbc_mbp.png" alt="原文图6"><figcaption>原文 · 图6（左：边缘组；右：中心组）</figcaption></figure>
+          <figure><img src="assets/figures/repro_04_mbc_mbp.png" alt="复现图6"><figcaption>复现 · 分组柱状图（均值 ± SE）</figcaption></figure>
+        </div>
+        <details class="zoom"><summary>放大查看复现图</summary><img src="assets/figures/repro_04_mbc_mbp.png" alt="复现图6 大图" style="margin-top:8px;border-radius:12px"></details>
+      </div>
+      <div class="card gcard">
+        <h3>图7 · 肥际周围土壤 Olsen-P 与总磷的空间分布</h3>
+        <p class="gdesc">复现的 Olsen-P 显著富集半径：PFFE 3/3/3 mm、PFFE+HA 4/4/4 mm、PFFC 4/5/5 mm、PFFC+HA 4/6/6 mm；原文为 3/3/3、4/4/4、4/5/5、5/6/6 mm，12 个组合中 11 个完全一致。</p>
+        <div class="compare">
+          <figure><div class="multi"><img src="assets/source/source_fig7_olsen_edge.png" alt="原文图7 Olsen 边缘"><img src="assets/source/source_fig7_olsen_center.png" alt="原文图7 Olsen 中心"><img src="assets/source/source_fig7_tp_edge.png" alt="原文图7 TP 边缘"><img src="assets/source/source_fig7_tp_center.png" alt="原文图7 TP 中心"></div><figcaption>原文 · 图7（Olsen-P 与 TP，边缘/中心）</figcaption></figure>
+          <figure><div class="multi"><img src="assets/figures/repro_05_spatial_olsen.png" alt="复现图7 Olsen"><img src="assets/figures/repro_06_spatial_tp.png" alt="复现图7 TP"></div><figcaption>复现 · Olsen-P 空间分布（左/上）与总磷空间分布（右/下）</figcaption></figure>
+        </div>
+        <details class="zoom"><summary>放大查看复现图</summary><img src="assets/figures/repro_05_spatial_olsen.png" alt="复现图7 Olsen 大图" style="margin-top:8px;border-radius:12px"><img src="assets/figures/repro_06_spatial_tp.png" alt="复现图7 TP 大图" style="margin-top:8px;border-radius:12px"></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= STATS ================= -->
+<section class="block" id="stats">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">04 · Statistical Reconstruction</div>
+        <h2>双因素方差分析重建（Time × Treatment）</h2>
+        <p>原文仅给出图形与“P&lt;0.01”标注。对平衡设计（每格 n=3），总平方和可分解为：组间平方和（由 9 个格均值精确计算）+ 组内平方和（由各格 SD 重建，SD = SE×√n）。据此重建完整 ANOVA 表并与原文图内标注对照。</p>
+      </div>
+      <div class="controls" id="ctrl-anova">
+        <button class="seg active" data-filter="all">全部数据集</button>
+        <button class="seg" data-filter="Fig.3 Total P">图3 总磷</button>
+        <button class="seg" data-filter="Fig.4 Olsen-P">图4 Olsen-P</button>
+        <button class="seg" data-filter="Fig.4 PAC (computed)">图4 PAC</button>
+        <button class="seg" data-filter="Fig.3 Cumulative migration">图3 累积迁移</button>
+        <button class="seg" data-filter="Fig.6 MBC/MBP ratio">图6 MBC/MBP</button>
+      </div>
+    </div>
+    <div class="card pad">
+      <div class="table-scroll wide">
+        <table id="anovaTable">
+          <thead><tr><th>数据集</th><th>组</th><th>效应</th><th>df</th><th>F</th><th>p</th><th>偏 η²</th><th>重建显著性 (α=0.01)</th><th>原文图内标注</th><th>一致性</th></tr></thead>
+          <tbody><tr><td colspan="10">加载中…</td></tr></tbody>
+        </table>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:12px 26px;margin-top:14px" id="anovaSummary"></div>
+      <p class="note" style="margin-top:10px"><b>解读：</b>全部 10 个数据集的 Time 与 Treatment 主效应均被重建为显著（p&lt;0.01），与原文标注一致；30 项重建检验中 26 项（86.7%）与原文“P&lt;0.01”一致。4 项不一致全部为 Time×Treatment 交互项（图3 总磷边缘/中心、累积迁移边缘/中心）：重建的残差来自数字化误差线（CK 误差线在图中不可见而记为 0，且细线像素量化会低估/高估 MSE），交互效应本身也较弱（偏 η² 0.10–0.49）；因此不能据此否定原文交互项显著性，只说明汇总统计量重建对弱交互项的分辨能力有限。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CLAIMS ================= -->
+<section class="block" id="claims">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">05 · Claim Verification</div>
+        <h2>21 条原文定量结论逐条核验</h2>
+        <p>从原文摘要、结果 3.1–3.5 中抽取可量化的结论，与数字化复现值比对；判定规则与每条说明见表格。绿色=一致，黄色=基本/部分一致，蓝色=未复现（超出图表信息）。</p>
+      </div>
+      <div class="controls" id="ctrl-claims">
+        <button class="seg active" data-filter="all">全部</button>
+        <button class="seg" data-filter="一致">一致</button>
+        <button class="seg" data-filter="partial">基本/部分一致</button>
+        <button class="seg" data-filter="scope">未复现</button>
+      </div>
+    </div>
+    <div class="card pad">
+      <div class="table-scroll wide">
+        <table id="claimsTable">
+          <thead><tr><th>编号</th><th>原文位置</th><th>原文结论</th><th>原文报告值</th><th>复现值</th><th>单位</th><th>判定</th><th>说明</th></tr></thead>
+          <tbody><tr><td colspan="8">加载中…</td></tr></tbody>
+        </table>
+      </div>
+      <div id="claimsSummary" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:14px"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= QC ================= -->
+<section class="block" id="qc">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">06 · Quality Control</div>
+        <h2>SKILL 质量门（QC01–QC12）</h2>
+        <p>每一步执行后由 <code class="inline">analysis/05_qc.py</code> 自动检查；阻断级（blocker）检查失败时工作流以非零退出码终止，不允许发布。</p>
+      </div>
+    </div>
+    <div class="card pad">
+      <div class="qc-summary">
+        <span class="big-ok" id="qcBig">✅ 质量门全部通过</span>
+        <div class="gauge"><i id="qcGauge" style="width:100%"></i></div>
+        <span class="note" id="qcText"></span>
+      </div>
+      <div class="qc-grid" id="qcGrid"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SKILL ================= -->
+<section class="block" id="skill">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">07 · Custom SKILL Workflow</div>
+        <h2>自建 SKILL：把方法写成 AI 可执行的工作流</h2>
+        <p>按照课程要求，在仓库 <code class="inline">skills/ha-fertosphere-repro/SKILL.md</code> 中定义任务目标、输入数据规范、分析/绘图步骤、质量检查标准与输出格式；随后用 <code class="inline">python analysis/run_all.py</code> 调用该 SKILL 完成全部分析与发布物生成。</p>
+      </div>
+      <a class="btn" style="background:var(--green-800);color:#fff" href="#" data-skill-link target="_blank" rel="noopener">阅读 SKILL.md ↗</a>
+    </div>
+    <div class="skill-grid">
+      <div class="card pad">
+        <span class="tag">SKILL 驱动的工作流步骤</span>
+        <div class="steps" style="margin-top:16px">
+          <div class="step"><h4>环境与输入检查</h4><p>校验 10 张 400 dpi 论文图（<code>data/raw/thesis_figures/</code>）存在且尺寸合规；缺失即终止。</p></div>
+          <div class="step"><h4>图形数字化 <code>00_digitize_figures.py</code></h4><p>检测坐标轴与刻度线 → 刻度值最小二乘标定 → Origin 三色分割；柱状图按列投影定位柱、沿中心列取段边界；折线图取刻度处颜色连通簇中点。输出 426 行 <code>digitized_plot_data.csv</code>。</p></div>
+          <div class="step"><h4>预处理与派生指标 <code>01_preprocess.py</code></h4><p>类型规范化；计算 <b>PAC = Olsen-P/(TP×1000)×100</b> 并与图4 下排数字化值逐点交叉验证；磷组分闭合校验并归一化；生成累积迁移均值、HA 效应差值等派生指标。</p></div>
+          <div class="step"><h4>统计重建 <code>02_statistics.py</code></h4><p>由“均值±SE（n=3）”重建双因素 ANOVA（SD=SE×√n；SS_error=(n−1)ΣSD²）；图7 在每个距离上做合并误差单因素方差分析 + LSD 对比 CK，并判定显著富集半径。</p></div>
+          <div class="step"><h4>结论核验与质量门 <code>03_claims.py</code> / <code>05_qc.py</code></h4><p>21 条原文定量结论逐条比对并判定；执行 QC01–QC12，阻断级失败即中止。</p></div>
+          <div class="step"><h4>复现绘图 <code>04_figures.py</code></h4><p>用数字化数据重绘 7 张 220 dpi 复现图（非原文截图），包含 PAC 1:1 校验散点。</p></div>
+          <div class="step"><h4>导出网页与发布 <code>06_export_site_data.py</code></h4><p>导出 <code>docs/assets/data/*.json</code> 与图片资源；本地 vendored ECharts；部署至 GitHub Pages。</p></div>
+        </div>
+        <div class="formula" id="invocationBox">工作流调用记录加载中…</div>
+      </div>
+      <div>
+        <div class="card pad" style="margin-bottom:16px">
+          <span class="tag amber">SKILL.md 头部（YAML Front Matter）</span>
+          <pre style="margin-top:10px"><span class="c">---</span>
+name: ha-fertosphere-repro
+description: 复现《腐殖酸对磷肥肥际中心/边缘磷素
+  有效性的影响》核心图表与统计结论的端到端数据
+  分析与可视化工作流……
+<span class="c">---</span></pre>
+          <p class="note" style="margin:10px 0 0">SKILL 同时镜像到 <code class="inline">.claude/skills/ha-fertosphere-repro/SKILL.md</code>，兼容 Claude Code 约定路径。</p>
+        </div>
+        <div class="card pad" style="margin-bottom:16px">
+          <span class="tag">仓库结构（关键文件）</span>
+          <pre class="tree" style="margin-top:10px">ha-fertosphere-p-repro/
+├── skills/ha-fertosphere-repro/SKILL.md   <span class="c"># 自建 SKILL 定义</span>
+├── .claude/skills/ha-fertosphere-repro/   <span class="c"># 兼容镜像</span>
+├── analysis/
+│   ├── 00_digitize_figures.py ～ 06_export_site_data.py
+│   └── run_all.py                         <span class="c"># 工作流编排器</span>
+├── data/
+│   ├── raw/thesis_figures/ (10 PNG)
+│   ├── raw/digitized_plot_data.csv (426 行)
+│   └── processed/*.csv|json
+├── outputs/
+│   ├── figures/repro_*.png (7)
+│   ├── tables/*.csv (ANOVA / 富集半径 / 结论核验 / QC)
+│   ├── results.json · qc_report.json
+│   ├── workflow_log.md                    <span class="c"># 调用记录</span>
+│   └── skill_invocation.json
+├── docs/                                  <span class="c"># GitHub Pages 站点（本页）</span>
+├── requirements.txt · README.md
+└── LICENSE</pre>
+        </div>
+        <div class="card pad">
+          <span class="tag">一键复现命令</span>
+          <pre style="margin-top:10px">pip install -r requirements.txt
+
+<span class="c"># 调用自建 SKILL：数字化 → 预处理 → 统计 → 核验 → 绘图 → 导出 → QC 门</span>
+python analysis/run_all.py
+
+<span class="c"># 本地预览本网页</span>
+python -m http.server 8000 --directory docs
+<span class="c"># 浏览器打开 http://localhost:8000</span></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="wrap foot-grid">
+    <div>
+      <h5>HA · Fertosphere 复现工作台</h5>
+      <p>课程作业：选择明确的数据分析与可视化任务，自建 SKILL 工作流并调用其完成分析，整理为可交互网页并部署到 GitHub Pages。</p>
+      <p>复现来源：安徽农业大学 2026 届本科毕业论文《腐殖酸对磷肥肥际中心/边缘磷素有效性的影响》（作者：牛韵博；指导教师：景建元）。</p>
+    </div>
+    <div>
+      <h5>重要声明</h5>
+      <p>本页面为课程学习性质的<strong>第三方复现</strong>，非原文作者发布；原始试验数据未公开，所有数值来自论文图形数字化与汇总统计量重建，不能替代原始数据分析。</p>
+      <p>原文图版权归论文作者所有，此处仅用于教学对照与学术复现。</p>
+    </div>
+    <div>
+      <h5>链接</h5>
+      <p><a href="#" data-repo-link target="_blank" rel="noopener">GitHub 仓库（源码 / 数据 / SKILL）↗</a></p>
+      <p><a href="#" data-skill-link target="_blank" rel="noopener">自建 SKILL.md ↗</a></p>
+      <p><a href="#" data-log-link target="_blank" rel="noopener">工作流调用记录 workflow_log.md ↗</a></p>
+      <p id="footRepo" class="note" style="color:#8fb39c"></p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

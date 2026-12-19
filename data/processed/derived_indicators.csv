@@ -1,0 +1,43 @@
+indicator,group,treatment,time_day,value,unit,thesis_reported
+cumulative_migration_mean,edge,PFFE,15-90,1.58,%,1.6
+cumulative_migration_mean,edge,PFFE+HA,15-90,2.36,%,2.4
+cumulative_migration_HA_gain,edge,PFFE+HA vs PFFE,15,0.86,pp,0.6~0.9 / 1.2~1.3
+cumulative_migration_HA_gain,edge,PFFE+HA vs PFFE,45,0.93,pp,0.6~0.9 / 1.2~1.3
+cumulative_migration_HA_gain,edge,PFFE+HA vs PFFE,90,0.56,pp,0.6~0.9 / 1.2~1.3
+cumulative_migration_mean,center,PFFC,15-90,5.15,%,5.1
+cumulative_migration_mean,center,PFFC+HA,15-90,6.4,%,6.4
+cumulative_migration_HA_gain,center,PFFC+HA vs PFFC,15,1.29,pp,0.6~0.9 / 1.2~1.3
+cumulative_migration_HA_gain,center,PFFC+HA vs PFFC,45,1.21,pp,0.6~0.9 / 1.2~1.3
+cumulative_migration_HA_gain,center,PFFC+HA vs PFFC,90,1.24,pp,0.6~0.9 / 1.2~1.3
+pac_decline_45_vs_15,edge,PFFE,45 vs 15,-13.8,%,
+pac_decline_90_vs_45,edge,PFFE,90 vs 45,-13.4,%,
+pac_decline_45_vs_15,edge,PFFE+HA,45 vs 15,-12.4,%,
+pac_decline_90_vs_45,edge,PFFE+HA,90 vs 45,-10.2,%,
+pac_decline_45_vs_15,center,PFFC,45 vs 15,-39.6,%,
+pac_decline_90_vs_45,center,PFFC,90 vs 45,-39.0,%,
+pac_decline_45_vs_15,center,PFFC+HA,45 vs 15,-40.3,%,
+pac_decline_90_vs_45,center,PFFC+HA,90 vs 45,-39.4,%,
+stable_p_HA_minus_base,PFFE,PFFE+HA vs PFFE,15,-1.07,pp,
+stable_p_HA_minus_base,PFFE,PFFE+HA vs PFFE,45,-0.71,pp,
+stable_p_HA_minus_base,PFFE,PFFE+HA vs PFFE,90,-1.3,pp,
+stable_p_HA_minus_base,PFFC,PFFC+HA vs PFFC,15,-2.79,pp,
+stable_p_HA_minus_base,PFFC,PFFC+HA vs PFFC,45,-2.49,pp,
+stable_p_HA_minus_base,PFFC,PFFC+HA vs PFFC,90,-0.06,pp,
+active_p_HA_minus_base,PFFE,PFFE+HA vs PFFE,15,1.13,pp,
+active_p_HA_minus_base,PFFE,PFFE+HA vs PFFE,45,1.66,pp,
+active_p_HA_minus_base,PFFE,PFFE+HA vs PFFE,90,2.07,pp,
+active_p_HA_minus_base,PFFC,PFFC+HA vs PFFC,15,2.61,pp,
+active_p_HA_minus_base,PFFC,PFFC+HA vs PFFC,45,2.07,pp,
+active_p_HA_minus_base,PFFC,PFFC+HA vs PFFC,90,0.71,pp,
+mbc_mbp_HA_minus_base,PFFE,PFFE+HA vs PFFE,15,0.92,ratio,+
+mbc_mbp_HA_vs_CK,PFFE,PFFE+HA vs CK,15,-5.47,ratio,-
+mbc_mbp_HA_minus_base,PFFE,PFFE+HA vs PFFE,45,1.82,ratio,+
+mbc_mbp_HA_vs_CK,PFFE,PFFE+HA vs CK,45,-2.35,ratio,-
+mbc_mbp_HA_minus_base,PFFE,PFFE+HA vs PFFE,90,2.63,ratio,+
+mbc_mbp_HA_vs_CK,PFFE,PFFE+HA vs CK,90,0.94,ratio,-
+mbc_mbp_HA_minus_base,PFFC,PFFC+HA vs PFFC,15,0.98,ratio,+
+mbc_mbp_HA_vs_CK,PFFC,PFFC+HA vs CK,15,-5.19,ratio,-
+mbc_mbp_HA_minus_base,PFFC,PFFC+HA vs PFFC,45,0.49,ratio,+
+mbc_mbp_HA_vs_CK,PFFC,PFFC+HA vs CK,45,-3.91,ratio,-
+mbc_mbp_HA_minus_base,PFFC,PFFC+HA vs PFFC,90,1.86,ratio,+
+mbc_mbp_HA_vs_CK,PFFC,PFFC+HA vs CK,90,-1.43,ratio,-
